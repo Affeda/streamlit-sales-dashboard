@@ -32,7 +32,7 @@ st.subheader("Summary Metrics")
 st.metric("Total Units Sold", int(df["units_sold"].sum()))
 st.metric("Total Revenue", f"${df['revenue'].sum():,.2f}")
 
-st.subheader("Revenue Over Year")
+st.subheader("Revenue Over Time")
 revenue_over_time = df.groupby("date")["revenue"].sum().reset_index()
 st.line_chart(
     revenue_over_time.rename(columns={"date": "index"}).set_index("index")
